@@ -6286,7 +6286,7 @@ const SummaryCard = ({ state, actions }) => {
           <div key={o.id} className="price-row">
               <div className="label">
                 <span className="ico" style={{ fontSize: 18, color: 'var(--color-secondary-300)' }}>{o.icon}</span>
-                <div><div className="key">{o.name}</div><div className="meta">Récurrent · tous les ans</div></div>
+                <div><div className="key">{o.name}</div><div className="meta">Récurrent · tous les ans{o.qty > 1 ? ` · ${o.qty} licences × ${formatEUR(o.unitPrice)}` : ''}</div></div>
               </div>
               <div className="value" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 {o.price === null ? <span style={{ color: 'var(--color-neutral-700)' }}>Sur devis</span> : formatEUR(o.price)}
@@ -7447,7 +7447,7 @@ const ExportModal = ({ open, onClose, state, effectif }) => {
                     {recurringInternalItems.map((o) =>
                   <tr key={'ri-' + o.id}>
                         <td>{o.name}</td>
-                        <td className="exd-meta-cell">Récurrent · tous les ans</td>
+                        <td className="exd-meta-cell">Récurrent · tous les ans{o.qty > 1 ? ` · ${o.qty} × ${formatEUR(o.unitPrice)}` : ''}</td>
                         <td className="exd-amount">{o.price === null ? 'Sur devis' : <>{formatEUR(o.price)} <span>/ an</span></>}</td>
                       </tr>
                   )}

@@ -6289,7 +6289,10 @@ const SummaryCard = ({ state, actions }) => {
                 <div><div className="key">{o.name}</div><div className="meta">Récurrent · tous les ans{o.qty > 1 ? ` · ${o.qty} licences × ${formatEUR(o.unitPrice)}` : ''}</div></div>
               </div>
               <div className="value" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                {o.price === null ? <span style={{ color: 'var(--color-neutral-700)' }}>Sur devis</span> : formatEUR(o.price)}
+                <div style={{ textAlign: 'right' }}>
+                  {o.qty > 1 && <div style={{ fontSize: 10, fontWeight: 600, color: 'var(--color-secondary-500)', background: 'var(--color-secondary-50, #e8f7fa)', padding: '1px 7px', borderRadius: 10, marginBottom: 2, whiteSpace: 'nowrap' }}>{o.qty} licences</div>}
+                  {o.price === null ? <span style={{ color: 'var(--color-neutral-700)' }}>Sur devis</span> : formatEUR(o.price)}
+                </div>
                 <button className="remove-btn" onClick={() => actions.toggleInternal(o.id)} aria-label="Retirer"><span className="ico">close</span></button>
               </div>
             </div>

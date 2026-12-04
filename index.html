@@ -7368,6 +7368,7 @@ const ExportModal = ({ open, onClose, state, effectif }) => {
                       </ul>
                     </div>
                     <div className="exd-row-price">
+                      {o.qty > 1 && <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--color-secondary-500)', background: 'var(--color-secondary-50, #e8f7fa)', padding: '2px 8px', borderRadius: 10, marginBottom: 4, whiteSpace: 'nowrap', display: 'inline-block' }}>{o.qty} licences</div>}
                       {formatEUR(o.price)} <span>{o.priceUnit}</span>
                     </div>
                   </div>

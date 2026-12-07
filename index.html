@@ -5092,7 +5092,7 @@ const PACKS = [
       'Recrutement stratégique et opérationnel',
     ],
     features: [
-      { ico: 'psychology',    label: 'Matching / ranking personnalisé Jemmo', details: 'Algorithme de matching IA personnalisé via Jemmo : scoring et classement automatique des candidats selon vos critères métier et culturels.' },
+      { ico: 'psychology',    label: 'Matching / ranking personnalisé', details: 'Algorithme de matching IA personnalisé via Jemmo : scoring et classement automatique des candidats selon vos critères métier et culturels.' },
       { ico: 'subtitles',     label: 'Visio & Transcript IA',  details: 'Enregistrement, transcription et résumé IA des entretiens visio. Compatible Google Meet, Zoom et Teams. Synchronisation auto sur la fiche candidat.' },
     ],
     limitations: [
@@ -6740,8 +6740,8 @@ const ConsomSection = () =>
 <section className="section" id="consom" data-screen-label="07 Usage">
     <SectionHead
     label="Consommation à l'usage"
-    title="Crédits inclus & dépassement"
-    sub="Certaines fonctionnalités avancées sont limitées par l'usage. Chaque client reçoit des crédits inclus, et peut acheter des crédits supplémentaires en cas de dépassement." data-comment-anchor="868b3c1de5-h2-335-7" />
+    title="Crédits inclus & crédits supplémentaires"
+    sub="Certaines fonctionnalités avancées sont limitées par l'usage. Chaque client reçoit des crédits inclus, et peut acheter des crédits supplémentaires selon ses besoins." data-comment-anchor="868b3c1de5-h2-335-7" />
   
     <div className="consom-grid">
       {CONSOM_ITEMS.map((c) =>
@@ -6752,7 +6752,7 @@ const ConsomSection = () =>
             <span className="value">{c.included}</span>
           </div>
           <div className="consom-row">
-            <span className="label">Dépassement</span>
+            <span className="label">Crédits supplémentaires</span>
             <span className="value">{c.extra}</span>
           </div>
           <div className="consom-row">

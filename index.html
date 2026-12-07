@@ -6223,6 +6223,7 @@ const SummaryCard = ({ state, actions }) => {
     effectif, packs, isCustom, accountType, multiAccountQty,
     tierDiscountActive, downgradeTier, fullSoclePrice, soclePrice, packPrice,
     internalItems, externalItems, oneShotTotal, recurringInternalItems, oneShotItems,
+    offeredItems,
     recurringYear2, monthsCount, extendedMonths, firstYearTotal, splitYears, recurringSubtotal
   } = q;
 
@@ -6324,6 +6325,25 @@ const SummaryCard = ({ state, actions }) => {
               <div className="value" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span style={{ color: 'var(--color-neutral-800)', fontSize: 12, fontWeight: 600 }}>Hors abonnement</span>
                 <button className="remove-btn" onClick={() => actions.toggleExternal(o.id)} aria-label="Retirer"><span className="ico">close</span></button>
+              </div>
+            </div>
+          )}
+
+          {offeredItems.length > 0 && offeredItems.map((o) =>
+          <div key={'offered-' + o.id} className="price-row" style={{ background: 'var(--color-success-50, #f0fdf4)', borderRadius: 8, border: '1px solid var(--color-success-200, #bbf7d0)' }}>
+              <div className="label">
+                <span className="ico" style={{ fontSize: 18, color: 'var(--color-success-600, #16a34a)' }}>card_giftcard</span>
+                <div>
+                  <div className="key">{o.name}</div>
+                  <div className="meta" style={{ color: 'var(--color-success-700, #15803d)', fontWeight: 600 }}>Prestation offerte · geste commercial</div>
+                </div>
+              </div>
+              <div className="value" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <div style={{ textAlign: 'right' }}>
+                  <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--color-success-700, #15803d)', background: 'var(--color-success-100, #dcfce7)', padding: '1px 7px', borderRadius: 10, marginBottom: 2 }}>Offert</div>
+                  <s style={{ color: 'var(--color-neutral-500)', fontSize: 12 }}>{formatEUR(o.price)}</s>
+                </div>
+                <button className="remove-btn" onClick={() => actions.toggleOfferedPresta(o.id)} aria-label="Retirer"><span className="ico">close</span></button>
               </div>
             </div>
           )}
@@ -7453,6 +7473,21 @@ const ExportModal = ({ open, onClose, state, effectif }) => {
                         <td>{o.name}</td>
                         <td className="exd-meta-cell">Récurrent · tous les ans{o.qty > 1 ? ` · ${o.qty} × ${formatEUR(o.unitPrice)}` : ''}</td>
                         <td className="exd-amount">{o.price === null ? 'Sur devis' : <>{formatEUR(o.price)} <span>/ an</span></>}</td>
+                      </tr>
+                  )}
+                    {offeredItems.map((o) =>
+                  <tr key={'off-' + o.id} style={{ background: 'var(--color-success-50, #f0fdf4)' }}>
+                        <td style={{ color: 'var(--color-success-700, #15803d)', fontWeight: 600 }}>
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                            <span className="ico" style={{ fontSize: 14 }}>card_giftcard</span>
+                            {o.name}
+                          </span>
+                        </td>
+                        <td className="exd-meta-cell" style={{ color: 'var(--color-success-600, #16a34a)' }}>Prestation offerte · geste commercial</td>
+                        <td className="exd-amount" style={{ color: 'var(--color-success-700, #15803d)' }}>
+                          <span style={{ fontWeight: 700 }}>Offert</span>
+                          <span style={{ fontSize: 11, color: 'var(--color-neutral-500)', textDecoration: 'line-through', marginLeft: 6 }}>{formatEUR(o.price)}</span>
+                        </td>
                       </tr>
                   )}
                     {tierDiscountActive ? <>

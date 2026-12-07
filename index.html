@@ -5774,7 +5774,7 @@ const computeQuote = (state) => {
 
   const fullSoclePrice = isCustom ? null : accountType === 'reseau' ? reseauTotal : effectif?.price ?? 0;
   const soclePrice = isCustom ? null : accountType === 'reseau' ? reseauTotal : tierDiscountActive ? downgradeTier.price : effectif?.price ?? 0;
-  const packPrice = packs.reduce((sum, p) => sum + (p.id === 'multi' ? p.price * (multiAccountQty || 1) : p.price), 0);
+  const packPrice = packs.reduce((sum, p) => sum + (p.id === 'multi' ? p.price * (multiAccountQty || 5) : p.price), 0);
   const baseContractValue = (soclePrice ?? 0) + packPrice;
   const siteIncluded = baseContractValue >= 5000;
 
@@ -5850,9 +5850,9 @@ const TopBar = ({ onExport, state }) => {
     const accountLabels = { public: 'Collectivité', cabinet: 'Cabinet RH', reseau: 'Réseau', standard: 'Entreprise' };
     const packsItems = (q.packs || []).map(p => ({
       name: p.name,
-      price: p.id === 'multi' ? p.price * (q.multiAccountQty || 1) : p.price,
+      price: p.id === 'multi' ? p.price * (q.multiAccountQty || 5) : p.price,
       detail: p.id === 'multi'
-        ? (q.multiAccountQty || 1) + ' entit' + ((q.multiAccountQty || 1) > 1 ? 'es' : 'e') + ' x ' + p.price + ' euros'
+        ? (q.multiAccountQty || 5) + ' entit' + ((q.multiAccountQty || 5) > 1 ? 'es' : 'e') + ' x ' + p.price + ' euros'
         : ''
     }));
     const data = {
@@ -6265,7 +6265,7 @@ const SummaryCard = ({ state, actions }) => {
           )}
 
           {packs.map(p => {
-            const pPrice = p.id === 'multi' ? p.price * (multiAccountQty || 1) : p.price;
+            const pPrice = p.id === 'multi' ? p.price * (multiAccountQty || 5) : p.price;
             return <div key={p.id} className="price-row">
               <div className="label">
                 <span className="ico" style={{ fontSize: 18, color: 'var(--color-primary-400)' }}>{p.icon}</span>
@@ -6518,16 +6518,16 @@ const PacksSection = ({ selectedPacks, onSelect, onOpen, multiAccountQty, onMult
         )}
           </ul>
           <div className="pack-price">
-            <div className="price">{isComing ? '—' : formatEUR(pack.id === 'multi' ? pack.price * (multiAccountQty || 1) : pack.price)}</div>
-            <div className="unit">{isComing ? 'En préparation' : pack.id === 'multi' ? `/ an · ${multiAccountQty || 1} entité${(multiAccountQty || 1) > 1 ? 's' : ''}` : pack.priceUnit || '/ an'}</div>
+            <div className="price">{isComing ? '—' : formatEUR(pack.id === 'multi' ? pack.price * (multiAccountQty || 5) : pack.price)}</div>
+            <div className="unit">{isComing ? 'En préparation' : pack.id === 'multi' ? `/ an · ${multiAccountQty || 5} entité${(multiAccountQty || 5) > 1 ? 's' : ''}` : pack.priceUnit || '/ an'}</div>
           </div>
           {pack.id === 'multi' &&
       <div className="multi-qty" onClick={(e) => e.stopPropagation()} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, margin: '0 0 14px', padding: '8px 12px', background: 'var(--color-neutral-100, #f4f5f7)', borderRadius: 8 }}>
             <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--color-neutral-600, #555)' }}>Nombre d'entités</span>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <button onClick={() => onMultiQty(Math.max(1, (multiAccountQty || 1) - 1))} style={{ width: 26, height: 26, borderRadius: 6, border: '1px solid var(--color-neutral-300, #ccc)', background: '#fff', cursor: 'pointer', fontSize: 16, lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }} aria-label="Moins">−</button>
-              <input type="number" min="1" max="99" value={multiAccountQty || 1} onChange={(e) => onMultiQty(Math.min(99, Math.max(1, parseInt(e.target.value, 10) || 1)))} style={{ width: 44, textAlign: 'center', padding: '4px 2px', borderRadius: 6, border: '1px solid var(--color-neutral-300, #ccc)', fontSize: 14, fontWeight: 700, MozAppearance: 'textfield' }} />
-              <button onClick={() => onMultiQty(Math.min(99, (multiAccountQty || 1) + 1))} style={{ width: 26, height: 26, borderRadius: 6, border: '1px solid var(--color-neutral-300, #ccc)', background: '#fff', cursor: 'pointer', fontSize: 16, lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }} aria-label="Plus">+</button>
+              <button onClick={() => onMultiQty(Math.max(5, (multiAccountQty || 5) - 1))} style={{ width: 26, height: 26, borderRadius: 6, border: '1px solid var(--color-neutral-300, #ccc)', background: '#fff', cursor: 'pointer', fontSize: 16, lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }} aria-label="Moins">−</button>
+              <input type="number" min="5" max="99" value={multiAccountQty || 5} onChange={(e) => onMultiQty(Math.min(99, Math.max(5, parseInt(e.target.value, 10) || 5)))} style={{ width: 44, textAlign: 'center', padding: '4px 2px', borderRadius: 6, border: '1px solid var(--color-neutral-300, #ccc)', fontSize: 14, fontWeight: 700, MozAppearance: 'textfield' }} />
+              <button onClick={() => onMultiQty(Math.min(99, (multiAccountQty || 5) + 1))} style={{ width: 26, height: 26, borderRadius: 6, border: '1px solid var(--color-neutral-300, #ccc)', background: '#fff', cursor: 'pointer', fontSize: 16, lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }} aria-label="Plus">+</button>
             </div>
           </div>
       }
@@ -7432,7 +7432,7 @@ const ExportModal = ({ open, onClose, state, effectif }) => {
                     </tr>
                     )}
                     {packs.map(p => {
-                      const pPrice = p.id === 'multi' ? p.price * (multiAccountQty || 1) : p.price;
+                      const pPrice = p.id === 'multi' ? p.price * (multiAccountQty || 5) : p.price;
                       return <tr key={p.id}>
                         <td>Pack {p.name}</td>
                         <td className="exd-meta-cell">
